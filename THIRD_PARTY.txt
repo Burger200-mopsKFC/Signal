@@ -1,0 +1,6 @@
+Python 3.12.10 embedded x64 — https://www.python.org/downloads/release/python-31210/
+Pygame 2.6.1 — https://pypi.org/project/pygame/2.6.1/#files
+MinGit 2.56.1.2 x64 — https://github.com/git-for-windows/git/releases/tag/v2.56.1.windows.2
+Sources and licenses for Git for Windows — https://github.com/git-for-windows/git
+https://github.com/git-for-windows/build-extra
+See also runtime/git/LICENSE.txt and runtime/python/LICENSE.txt.

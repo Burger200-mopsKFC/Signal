@@ -1,0 +1,2 @@
+# Windows x64: Python 3.12 + Git for Windows (MinGit bundled in runtime)
+pygame==2.6.1
