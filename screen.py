@@ -32,12 +32,15 @@ def say(text):
     window.blit(font.render(line, True, "white"), (36, y))
 
 
-def scene(background, hero, sound, name, text, buttons):
-    # Рисуем слоями. Сначала фон, поверх него герой, ниже — диалог.
+def scene(background, hero, sound, name, text, buttons, hero2=""):
+    # Рисуем слоями. Сначала фон, поверх него герои, ниже — диалог.
     # Координаты отсчитываем от левого верхнего угла вправо и вниз.
     window.fill("#131731")
     window.blit(picture(background, 960, 330), (0, 0))
     window.blit(picture(hero, 208, 195), (170, 127))
+    # Второй герой появляется справа, если для него передан файл.
+    if hero2:
+        window.blit(picture(hero2, 208, 195), (582, 127))
     window.blit(bold.render(name, True, "#ffcf83"), (36, 350))
     window.blit(font.render("F5  ·  Обновить игру", True, "#ccfff3"), (690, 350))
     say(text)
