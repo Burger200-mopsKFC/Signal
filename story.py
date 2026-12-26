@@ -5,7 +5,7 @@
 if __name__ == "__main__":
     import play
 
-from screen import scene
+from screen import scene, execution
 
 # 16 человек из класса 77-Б. Бьякуя — жертва, остальные дают алиби на суде.
 SUSPECTS = [
@@ -458,6 +458,18 @@ def trial():
             "Улика " + str(index + 1), CLUES[index],
             buttons=("К алиби",), hero2=sprite, background="hall.png"
         )
+        if index == 4:
+            # Перед алиби Терутеру показываем фото Махиру: на нём видно,
+            # что Терутеру стоял у щитка, а не у плиты.
+            say_scene(
+                "Улика 6", CLUES[5],
+                buttons=("Сравнить",), hero2="mahiru.png", background="hall.png"
+            )
+            say_scene(
+                "Хаджиме",
+                "На фото Терутеру у щитка, а не у плиты. Его алиби — ложь!",
+                buttons=("К алиби",), background="hall.png"
+            )
         answer = say_scene(
             name, alibi(index), buttons=("Неверно", "Верно"),
             hero2=sprite, background="hall.png", sound="echo.wav"
@@ -474,12 +486,14 @@ def verdict():
     if wrong == [teruteru_pos]:
         say_scene(
             "Монокума", "Вердикт верный! Убийца — Терутеру Ханамура!",
-            buttons=("Финал",), hero="monokuma.png", background="island.png",
+            buttons=("Казнь",), hero="monokuma.png", background="island.png",
             sound="song.wav"
         )
+        # После верного приговора запускаем анимацию казни.
+        execution()
         say_scene(
             "Хаджиме",
-            "Он выманил Бьякуя к щитку, выключил свет и забрал нож, который тот собрал.",
+            "Терутеру выманил Бьякуя к щитку, выключил свет и забрал нож. Казнь окончена.",
             buttons=("Начать заново",), background="island.png"
         )
     else:
